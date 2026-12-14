@@ -1,0 +1,7 @@
+.aws-sam/
+.demo-token
+__pycache__/
+*.pyc
+evidence/
+
+*.log

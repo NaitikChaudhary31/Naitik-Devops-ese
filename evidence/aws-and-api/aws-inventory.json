@@ -1,0 +1,903 @@
+{
+  "stacks": [
+    {
+      "name": "uc06-feedback-ese",
+      "status": "UPDATE_ROLLBACK_COMPLETE",
+      "lastUpdated": "2026-12-13T17:40:12.508000+00:00",
+      "outputs": {
+        "TableName": "uc06-feedback-ese-records",
+        "FunctionName": "uc06-feedback-ese",
+        "CodeDeployApplicationName": "uc06-feedback-ese-ServerlessDeploymentApplication-xio9KTp3MipT",
+        "CodeDeployGroupName": "uc06-feedback-ese-FeedbackDeploymentGroup-R24Z0wq0jhF4",
+        "ApiUrl": "https://mit0deyrtc.execute-api.ap-south-1.amazonaws.com/demo",
+        "LogGroup": "/aws/lambda/uc06-feedback-ese",
+        "ApiId": "mit0deyrtc"
+      },
+      "resources": [
+        [
+          "Api",
+          "mit0deyrtc",
+          "AWS::ApiGateway::RestApi",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "ApiDeployment0e7a91bf10",
+          "tqkcox",
+          "AWS::ApiGateway::Deployment",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "ApiErrors",
+          "uc06-feedback-ese-api-errors",
+          "AWS::CloudWatch::Alarm",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "ApidemoStage",
+          "demo",
+          "AWS::ApiGateway::Stage",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "Errors",
+          "uc06-feedback-ese-lambda-errors",
+          "AWS::CloudWatch::Alarm",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "Feedback",
+          "uc06-feedback-ese",
+          "AWS::Lambda::Function",
+          "UPDATE_COMPLETE"
+        ],
+        [
+          "FeedbackAliaslive",
+          "arn:aws:lambda:ap-south-1:ACCOUNT_ID:function:uc06-feedback-ese:live",
+          "AWS::Lambda::Alias",
+          "UPDATE_COMPLETE"
+        ],
+        [
+          "FeedbackCollectionPermissiondemo",
+          "uc06-feedback-ese-FeedbackCollectionPermissiondemo-yABxmCxJEAbN",
+          "AWS::Lambda::Permission",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "FeedbackDeploymentGroup",
+          "uc06-feedback-ese-FeedbackDeploymentGroup-R24Z0wq0jhF4",
+          "AWS::CodeDeploy::DeploymentGroup",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "FeedbackHealthPermissiondemo",
+          "uc06-feedback-ese-FeedbackHealthPermissiondemo-tDQbfiLizOxw",
+          "AWS::Lambda::Permission",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "FeedbackItemPermissiondemo",
+          "uc06-feedback-ese-FeedbackItemPermissiondemo-Yy26gu3gkzoK",
+          "AWS::Lambda::Permission",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "FeedbackLogs",
+          "/aws/lambda/uc06-feedback-ese",
+          "AWS::Logs::LogGroup",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "FeedbackTable",
+          "uc06-feedback-ese-records",
+          "AWS::DynamoDB::Table",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "FeedbackVersion918cda4f61",
+          "arn:aws:lambda:ap-south-1:ACCOUNT_ID:function:uc06-feedback-ese:3",
+          "AWS::Lambda::Version",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "ServerlessDeploymentApplication",
+          "uc06-feedback-ese-ServerlessDeploymentApplication-xio9KTp3MipT",
+          "AWS::CodeDeploy::Application",
+          "CREATE_COMPLETE"
+        ]
+      ]
+    },
+    {
+      "name": "uc06-feedback-ese-ci",
+      "status": "UPDATE_COMPLETE",
+      "lastUpdated": "2026-12-13T17:27:55.042000+00:00",
+      "outputs": {
+        "CodeBuildName": "uc06-feedback-ese",
+        "PipelineName": "uc06-feedback-ese"
+      },
+      "resources": [
+        [
+          "Build",
+          "uc06-feedback-ese",
+          "AWS::CodeBuild::Project",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "BuildLogs",
+          "/aws/codebuild/uc06-feedback-ese",
+          "AWS::Logs::LogGroup",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "BuildRole",
+          "uc06-feedback-ese-ci-BuildRole-Jj6qJEIVTV7U",
+          "AWS::IAM::Role",
+          "UPDATE_COMPLETE"
+        ],
+        [
+          "GitPushTrigger",
+          "uc06-feedback-ese-main-push",
+          "AWS::Events::Rule",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "Pipeline",
+          "uc06-feedback-ese",
+          "AWS::CodePipeline::Pipeline",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "PipelineRole",
+          "uc06-feedback-ese-ci-PipelineRole-wbXehw24fDz4",
+          "AWS::IAM::Role",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "TriggerRole",
+          "uc06-feedback-ese-ci-TriggerRole-oyQPGlov7aih",
+          "AWS::IAM::Role",
+          "CREATE_COMPLETE"
+        ]
+      ]
+    },
+    {
+      "name": "uc06-feedback-ese-bootstrap",
+      "status": "UPDATE_COMPLETE",
+      "lastUpdated": "2026-12-13T17:31:36.236000+00:00",
+      "outputs": {
+        "Bucket": "uc06-feedback-ese-bootstrap-artifacts-2wf9soevuhhj",
+        "RuntimeRoleArn": "arn:aws:iam::ACCOUNT_ID:role/uc06-feedback-ese-bootstrap-RuntimeRole-NfFXMnCWlHPA",
+        "CanaryRoleArn": "arn:aws:iam::ACCOUNT_ID:role/uc06-feedback-ese-bootstrap-CanaryRole-lVfihxeIvdBI",
+        "RepositoryUrl": "https://git-codecommit.ap-south-1.amazonaws.com/v1/repos/uc06-feedback-ese"
+      },
+      "resources": [
+        [
+          "Artifacts",
+          "uc06-feedback-ese-bootstrap-artifacts-2wf9soevuhhj",
+          "AWS::S3::Bucket",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "CanaryRole",
+          "uc06-feedback-ese-bootstrap-CanaryRole-lVfihxeIvdBI",
+          "AWS::IAM::Role",
+          "UPDATE_COMPLETE"
+        ],
+        [
+          "Repository",
+          "bab35f1b-b295-4dae-826d-601add637fe2",
+          "AWS::CodeCommit::Repository",
+          "CREATE_COMPLETE"
+        ],
+        [
+          "RuntimeRole",
+          "uc06-feedback-ese-bootstrap-RuntimeRole-NfFXMnCWlHPA",
+          "AWS::IAM::Role",
+          "CREATE_COMPLETE"
+        ]
+      ]
+    }
+  ],
+  "apiRoutes": [
+    [
+      "/feedback",
+      [
+        "ANY"
+      ]
+    ],
+    [
+      "/feedback/{id}",
+      [
+        "ANY"
+      ]
+    ],
+    [
+      "/health",
+      [
+        "GET"
+      ]
+    ],
+    [
+      "/",
+      []
+    ]
+  ],
+  "aliases": {
+    "Aliases": [
+      {
+        "Name": "live",
+        "FunctionVersion": "3",
+        "Description": ""
+      }
+    ]
+  },
+  "versions": [
+    [
+      "$LATEST",
+      "2026-12-13T17:42:01.000+0000",
+      "GA+pEuTC72K9riGQbayzkv8fipWxauKMAw5CdgvjhhQ="
+    ],
+    [
+      "1",
+      "2026-12-13T17:22:13.876+0000",
+      "ri14KROVdt+RdRHOqcggaufa2QohS3v9PQtpuuOee3A="
+    ],
+    [
+      "2",
+      "2026-12-13T17:30:07.000+0000",
+      "GA+pEuTC72K9riGQbayzkv8fipWxauKMAw5CdgvjhhQ="
+    ],
+    [
+      "3",
+      "2026-12-13T17:33:30.000+0000",
+      "GA+pEuTC72K9riGQbayzkv8fipWxauKMAw5CdgvjhhQ="
+    ],
+    [
+      "4",
+      "2026-12-13T17:40:16.000+0000",
+      "5vtkGIjEIUGcO2iUeoL1soiv64BDAnTYoW7pqj4Z/uc="
+    ]
+  ],
+  "dynamodb": [
+    "uc06-feedback-ese-records",
+    "ACTIVE",
+    [
+      {
+        "AttributeName": "id",
+        "KeyType": "HASH"
+      }
+    ],
+    {
+      "BillingMode": "PAY_PER_REQUEST",
+      "LastUpdateToPayPerRequestDateTime": "2026-12-13T17:22:00.016000+00:00"
+    }
+  ],
+  "sampleRecords": [
+    {
+      "id": {
+        "S": "4902a273-85e4-4a57-bed8-7365a8870eb8"
+      },
+      "rating": {
+        "N": "5"
+      },
+      "comment": {
+        "S": "Synthetic sample for the KIET UC06 demonstration."
+      }
+    }
+  ],
+  "pipeline": [
+    [
+      "ca7cbaae-b09f-42ef-9144-c30bcb78e1cf",
+      "Succeeded",
+      "2026-12-13T17:43:23.897000+00:00",
+      "2026-12-13T17:44:43.179000+00:00",
+      "50d5f285cbdca4b857ec04d29e2ca5552645cb53",
+      "Build Student Feedback API and SAM canary release pipeline\n"
+    ],
+    [
+      "2de4f345-7fea-41ec-9d8d-79d7045d31ad",
+      "Succeeded",
+      "2026-12-13T17:42:34.891000+00:00",
+      "2026-12-13T17:43:40.737000+00:00",
+      "1dc8a13319fdf0c9f0b3ae201c9a11d0dd99ec28",
+      "Revert \"Exercise automatic canary rollback with authenticated health probe\"\n\nThis reverts commit 45a1b823761846d4dde1a4850b9b4885a3365a3f.\n"
+    ],
+    [
+      "cdb5e2f2-3dc3-449e-8b07-963715f69a2b",
+      "Failed",
+      "2026-12-13T17:39:08.373000+00:00",
+      "2026-12-13T17:42:17.047000+00:00",
+      "45a1b823761846d4dde1a4850b9b4885a3365a3f",
+      "Exercise automatic canary rollback with authenticated health probe\n"
+    ],
+    [
+      "0c942a9a-0de6-4702-b4cc-7b999ce1e8fb",
+      "Succeeded",
+      "2026-12-13T17:32:24.278000+00:00",
+      "2026-12-13T17:39:07.236000+00:00",
+      "734d04647e33f62618975e626aa5e1cce640910c",
+      "Scope CodeDeploy concurrency reads to the feedback function\n"
+    ],
+    [
+      "61124075-ea8e-421b-b1a4-d9d658521920",
+      "Failed",
+      "2026-12-13T17:28:39.754000+00:00",
+      "2026-12-13T17:31:04.182000+00:00",
+      "be54c0a63d553781025f68e5e9660a80d6b41f1d",
+      "Release v2 through weighted Lambda alias\n"
+    ],
+    [
+      "0dafab64-3416-4141-90d8-06ceb2d296c8",
+      "Succeeded",
+      "2026-12-13T17:27:54.300000+00:00",
+      "2026-12-13T17:29:00.257000+00:00",
+      "40040a08d8bb1ff916b88d86d649f348b1530e86",
+      "Build Student Feedback API and SAM canary release pipeline\n"
+    ],
+    [
+      "a1bfcc77-b8be-4cfd-b228-cc89ba76c307",
+      "Failed",
+      "2026-12-13T17:24:43.962000+00:00",
+      "2026-12-13T17:25:50.256000+00:00",
+      "cfa7eabb4cd2e51cb23abffa317306bc8663b2b9",
+      "Build Student Feedback API and SAM canary release pipeline\n"
+    ]
+  ],
+  "builds": [
+    [
+      "uc06-feedback-ese:32839489-1e18-4c4e-8978-c4c40cbd822b",
+      "SUCCEEDED",
+      "2026-12-13T17:43:41.393000+00:00",
+      "2026-12-13T17:44:12.585000+00:00",
+      "50d5f285cbdca4b857ec04d29e2ca5552645cb53",
+      "32839489-1e18-4c4e-8978-c4c40cbd822b",
+      [
+        [
+          "SUBMITTED",
+          "SUCCEEDED"
+        ],
+        [
+          "QUEUED",
+          "SUCCEEDED"
+        ],
+        [
+          "PROVISIONING",
+          "SUCCEEDED"
+        ],
+        [
+          "DOWNLOAD_SOURCE",
+          "SUCCEEDED"
+        ],
+        [
+          "INSTALL",
+          "SUCCEEDED"
+        ],
+        [
+          "PRE_BUILD",
+          "SUCCEEDED"
+        ],
+        [
+          "BUILD",
+          "SUCCEEDED"
+        ],
+        [
+          "POST_BUILD",
+          "SUCCEEDED"
+        ],
+        [
+          "UPLOAD_ARTIFACTS",
+          "SUCCEEDED"
+        ],
+        [
+          "FINALIZING",
+          "SUCCEEDED"
+        ],
+        [
+          "COMPLETED",
+          null
+        ]
+      ]
+    ],
+    [
+      "uc06-feedback-ese:51944840-1d8f-4ac1-8ffe-4c19d793a1ba",
+      "SUCCEEDED",
+      "2026-12-13T17:42:38.989000+00:00",
+      "2026-12-13T17:43:15.979000+00:00",
+      "1dc8a13319fdf0c9f0b3ae201c9a11d0dd99ec28",
+      "51944840-1d8f-4ac1-8ffe-4c19d793a1ba",
+      [
+        [
+          "SUBMITTED",
+          "SUCCEEDED"
+        ],
+        [
+          "QUEUED",
+          "SUCCEEDED"
+        ],
+        [
+          "PROVISIONING",
+          "SUCCEEDED"
+        ],
+        [
+          "DOWNLOAD_SOURCE",
+          "SUCCEEDED"
+        ],
+        [
+          "INSTALL",
+          "SUCCEEDED"
+        ],
+        [
+          "PRE_BUILD",
+          "SUCCEEDED"
+        ],
+        [
+          "BUILD",
+          "SUCCEEDED"
+        ],
+        [
+          "POST_BUILD",
+          "SUCCEEDED"
+        ],
+        [
+          "UPLOAD_ARTIFACTS",
+          "SUCCEEDED"
+        ],
+        [
+          "FINALIZING",
+          "SUCCEEDED"
+        ],
+        [
+          "COMPLETED",
+          null
+        ]
+      ]
+    ],
+    [
+      "uc06-feedback-ese:200bc630-a553-4483-8a3e-ccdab43607c5",
+      "FAILED",
+      "2026-12-13T17:39:12.533000+00:00",
+      "2026-12-13T17:42:14.503000+00:00",
+      "45a1b823761846d4dde1a4850b9b4885a3365a3f",
+      "200bc630-a553-4483-8a3e-ccdab43607c5",
+      [
+        [
+          "SUBMITTED",
+          "SUCCEEDED"
+        ],
+        [
+          "QUEUED",
+          "SUCCEEDED"
+        ],
+        [
+          "PROVISIONING",
+          "SUCCEEDED"
+        ],
+        [
+          "DOWNLOAD_SOURCE",
+          "SUCCEEDED"
+        ],
+        [
+          "INSTALL",
+          "SUCCEEDED"
+        ],
+        [
+          "PRE_BUILD",
+          "SUCCEEDED"
+        ],
+        [
+          "BUILD",
+          "FAILED"
+        ],
+        [
+          "POST_BUILD",
+          "SUCCEEDED"
+        ],
+        [
+          "UPLOAD_ARTIFACTS",
+          "SUCCEEDED"
+        ],
+        [
+          "FINALIZING",
+          "SUCCEEDED"
+        ],
+        [
+          "COMPLETED",
+          null
+        ]
+      ]
+    ],
+    [
+      "uc06-feedback-ese:b30a64cf-51c2-4f1c-8a0d-7dfbee55380d",
+      "SUCCEEDED",
+      "2026-12-13T17:32:28.688000+00:00",
+      "2026-12-13T17:38:49.687000+00:00",
+      "734d04647e33f62618975e626aa5e1cce640910c",
+      "b30a64cf-51c2-4f1c-8a0d-7dfbee55380d",
+      [
+        [
+          "SUBMITTED",
+          "SUCCEEDED"
+        ],
+        [
+          "QUEUED",
+          "SUCCEEDED"
+        ],
+        [
+          "PROVISIONING",
+          "SUCCEEDED"
+        ],
+        [
+          "DOWNLOAD_SOURCE",
+          "SUCCEEDED"
+        ],
+        [
+          "INSTALL",
+          "SUCCEEDED"
+        ],
+        [
+          "PRE_BUILD",
+          "SUCCEEDED"
+        ],
+        [
+          "BUILD",
+          "SUCCEEDED"
+        ],
+        [
+          "POST_BUILD",
+          "SUCCEEDED"
+        ],
+        [
+          "UPLOAD_ARTIFACTS",
+          "SUCCEEDED"
+        ],
+        [
+          "FINALIZING",
+          "SUCCEEDED"
+        ],
+        [
+          "COMPLETED",
+          null
+        ]
+      ]
+    ],
+    [
+      "uc06-feedback-ese:8255bb62-9745-4739-9654-1aeff846c667",
+      "FAILED",
+      "2026-12-13T17:29:00.933000+00:00",
+      "2026-12-13T17:30:45.354000+00:00",
+      "be54c0a63d553781025f68e5e9660a80d6b41f1d",
+      "8255bb62-9745-4739-9654-1aeff846c667",
+      [
+        [
+          "SUBMITTED",
+          "SUCCEEDED"
+        ],
+        [
+          "QUEUED",
+          "SUCCEEDED"
+        ],
+        [
+          "PROVISIONING",
+          "SUCCEEDED"
+        ],
+        [
+          "DOWNLOAD_SOURCE",
+          "SUCCEEDED"
+        ],
+        [
+          "INSTALL",
+          "SUCCEEDED"
+        ],
+        [
+          "PRE_BUILD",
+          "SUCCEEDED"
+        ],
+        [
+          "BUILD",
+          "FAILED"
+        ],
+        [
+          "POST_BUILD",
+          "SUCCEEDED"
+        ],
+        [
+          "UPLOAD_ARTIFACTS",
+          "SUCCEEDED"
+        ],
+        [
+          "FINALIZING",
+          "SUCCEEDED"
+        ],
+        [
+          "COMPLETED",
+          null
+        ]
+      ]
+    ],
+    [
+      "uc06-feedback-ese:6072e6b2-9f17-4a27-abbf-45c8e8df37f1",
+      "SUCCEEDED",
+      "2026-12-13T17:27:58.497000+00:00",
+      "2026-12-13T17:28:54.174000+00:00",
+      "40040a08d8bb1ff916b88d86d649f348b1530e86",
+      "6072e6b2-9f17-4a27-abbf-45c8e8df37f1",
+      [
+        [
+          "SUBMITTED",
+          "SUCCEEDED"
+        ],
+        [
+          "QUEUED",
+          "SUCCEEDED"
+        ],
+        [
+          "PROVISIONING",
+          "SUCCEEDED"
+        ],
+        [
+          "DOWNLOAD_SOURCE",
+          "SUCCEEDED"
+        ],
+        [
+          "INSTALL",
+          "SUCCEEDED"
+        ],
+        [
+          "PRE_BUILD",
+          "SUCCEEDED"
+        ],
+        [
+          "BUILD",
+          "SUCCEEDED"
+        ],
+        [
+          "POST_BUILD",
+          "SUCCEEDED"
+        ],
+        [
+          "UPLOAD_ARTIFACTS",
+          "SUCCEEDED"
+        ],
+        [
+          "FINALIZING",
+          "SUCCEEDED"
+        ],
+        [
+          "COMPLETED",
+          null
+        ]
+      ]
+    ],
+    [
+      "uc06-feedback-ese:10765ff4-c5d9-4fc0-8fe9-46ac7171eb8a",
+      "FAILED",
+      "2026-12-13T17:24:48.425000+00:00",
+      "2026-12-13T17:25:23.537000+00:00",
+      "cfa7eabb4cd2e51cb23abffa317306bc8663b2b9",
+      "10765ff4-c5d9-4fc0-8fe9-46ac7171eb8a",
+      [
+        [
+          "SUBMITTED",
+          "SUCCEEDED"
+        ],
+        [
+          "QUEUED",
+          "SUCCEEDED"
+        ],
+        [
+          "PROVISIONING",
+          "SUCCEEDED"
+        ],
+        [
+          "DOWNLOAD_SOURCE",
+          "SUCCEEDED"
+        ],
+        [
+          "INSTALL",
+          "SUCCEEDED"
+        ],
+        [
+          "PRE_BUILD",
+          "SUCCEEDED"
+        ],
+        [
+          "BUILD",
+          "FAILED"
+        ],
+        [
+          "POST_BUILD",
+          "SUCCEEDED"
+        ],
+        [
+          "UPLOAD_ARTIFACTS",
+          "SUCCEEDED"
+        ],
+        [
+          "FINALIZING",
+          "SUCCEEDED"
+        ],
+        [
+          "COMPLETED",
+          null
+        ]
+      ]
+    ]
+  ],
+  "deploymentGroup": [
+    "uc06-feedback-ese-ServerlessDeploymentApplication-xio9KTp3MipT",
+    "uc06-feedback-ese-FeedbackDeploymentGroup-R24Z0wq0jhF4",
+    "CodeDeployDefault.LambdaCanary10Percent5Minutes",
+    {
+      "enabled": true,
+      "ignorePollAlarmFailure": false,
+      "alarms": [
+        {
+          "name": "uc06-feedback-ese-api-errors"
+        },
+        {
+          "name": "uc06-feedback-ese-lambda-errors"
+        }
+      ]
+    },
+    {
+      "enabled": true,
+      "events": [
+        "DEPLOYMENT_FAILURE",
+        "DEPLOYMENT_STOP_ON_REQUEST",
+        "DEPLOYMENT_STOP_ON_ALARM"
+      ]
+    }
+  ],
+  "deployments": [
+    [
+      "d-USY55Q47M",
+      "Failed",
+      "2026-12-13T17:30:17.133000+00:00",
+      null,
+      "2026-12-13T17:30:17.738000+00:00",
+      {
+        "code": "IAM_ROLE_PERMISSIONS",
+        "message": "The IAM role arn:aws:iam::ACCOUNT_ID:role/uc06-feedback-ese-bootstrap-CanaryRole-lVfihxeIvdBI does not give you permission to perform operations in the following AWS service: AWSLambda. Contact your AWS administrator if you need help. If you are an AWS administrator, you can grant permissions to your users or groups by creating IAM policies."
+      },
+      {
+        "rollbackDeploymentId": "d-P00AXA57M",
+        "rollbackMessage": "Deployment d-USY55Q47M terminated. Automatic rollback is triggered with a DeploymentId d-P00AXA57M."
+      },
+      "CodeDeployDefault.LambdaCanary10Percent5Minutes"
+    ],
+    [
+      "d-VKD6SQ47M",
+      "Succeeded",
+      "2026-12-13T17:41:45.957000+00:00",
+      null,
+      "2026-12-13T17:41:47.278000+00:00",
+      null,
+      {
+        "rollbackTriggeringDeploymentId": "d-YPLW2Q47M",
+        "rollbackMessage": "Deployment d-VKD6SQ47M is triggered to roll back deployment d-YPLW2Q47M."
+      },
+      "CodeDeployDefault.LambdaAllAtOnce"
+    ],
+    [
+      "d-YPLW2Q47M",
+      "Stopped",
+      "2026-12-13T17:40:24.871000+00:00",
+      null,
+      "2026-12-13T17:41:45.508000+00:00",
+      {
+        "code": "ALARM_ACTIVE",
+        "message": "One or more alarms have been activated according to the Amazon CloudWatch metrics you selected, and the affected deployments have been stopped. Activated alarms: <uc06-feedback-ese-api-errors> <uc06-feedback-ese-lambda-errors>"
+      },
+      {
+        "rollbackDeploymentId": "d-VKD6SQ47M",
+        "rollbackMessage": "Deployment d-YPLW2Q47M terminated. Automatic rollback is triggered with a DeploymentId d-VKD6SQ47M."
+      },
+      "CodeDeployDefault.LambdaCanary10Percent5Minutes"
+    ],
+    [
+      "d-P00AXA57M",
+      "Failed",
+      "2026-12-13T17:30:17.952000+00:00",
+      null,
+      "2026-12-13T17:30:19.112000+00:00",
+      {
+        "code": "IAM_ROLE_PERMISSIONS",
+        "message": "The IAM role arn:aws:iam::ACCOUNT_ID:role/uc06-feedback-ese-bootstrap-CanaryRole-lVfihxeIvdBI does not give you permission to perform operations in the following AWS service: AWSLambda. Contact your AWS administrator if you need help. If you are an AWS administrator, you can grant permissions to your users or groups by creating IAM policies."
+      },
+      {
+        "rollbackTriggeringDeploymentId": "d-USY55Q47M",
+        "rollbackMessage": "Deployment d-P00AXA57M is triggered to roll back deployment d-USY55Q47M."
+      },
+      "CodeDeployDefault.LambdaAllAtOnce"
+    ],
+    [
+      "d-QN7DZT47M",
+      "Succeeded",
+      "2026-12-13T17:33:39.291000+00:00",
+      null,
+      "2026-12-13T17:38:41.057000+00:00",
+      null,
+      null,
+      "CodeDeployDefault.LambdaCanary10Percent5Minutes"
+    ]
+  ],
+  "alarms": [
+    [
+      "uc06-feedback-ese-api-errors",
+      "OK",
+      "5XXError",
+      60,
+      1.0,
+      "notBreaching",
+      "2026-12-13T17:43:27.606000+00:00"
+    ],
+    [
+      "uc06-feedback-ese-lambda-errors",
+      "ALARM",
+      "Errors",
+      60,
+      1.0,
+      "notBreaching",
+      "2026-12-13T17:41:31.370000+00:00"
+    ]
+  ],
+  "alarmTransitions": {
+    "uc06-feedback-ese-api-errors": [
+      [
+        "2026-12-13T17:43:27.606000+00:00",
+        "Alarm updated from ALARM to OK"
+      ],
+      [
+        "2026-12-13T17:41:27.605000+00:00",
+        "Alarm updated from OK to ALARM"
+      ],
+      [
+        "2026-12-13T17:23:27.606000+00:00",
+        "Alarm updated from INSUFFICIENT_DATA to OK"
+      ]
+    ],
+    "uc06-feedback-ese-lambda-errors": [
+      [
+        "2026-12-13T17:41:31.370000+00:00",
+        "Alarm updated from OK to ALARM"
+      ],
+      [
+        "2026-12-13T17:23:31.370000+00:00",
+        "Alarm updated from INSUFFICIENT_DATA to OK"
+      ]
+    ]
+  },
+  "lambdaLogs": [
+    [
+      1797182670046,
+      "[INFO]\t2026-12-13T17:24:30.046Z\t3930870b-ff8a-4e96-9f03-ae45fe05140a\trequest_id=3930870b-ff8a-4e96-9f03-ae45fe05140a method=GET route=/health status=200 release=v1 version=1\n"
+    ],
+    [
+      1797182670317,
+      "[INFO]\t2026-12-13T17:24:30.317Z\t4b6f5a5b-8e8c-43b0-a487-1d752263b7b3\trequest_id=4b6f5a5b-8e8c-43b0-a487-1d752263b7b3 method=POST route=/feedback status=201 release=v1 version=1\n"
+    ],
+    [
+      1797182670397,
+      "[INFO]\t2026-12-13T17:24:30.397Z\tbe46f79d-3fb1-45aa-bbed-b7ba4678d46c\trequest_id=be46f79d-3fb1-45aa-bbed-b7ba4678d46c method=GET route=/feedback/{id} status=200 release=v1 version=1\n"
+    ],
+    [
+      1797182670477,
+      "[INFO]\t2026-12-13T17:24:30.477Z\t2c75aac2-a206-485e-a627-7391e45dc64d\trequest_id=2c75aac2-a206-485e-a627-7391e45dc64d method=GET route=/feedback status=200 release=v1 version=1\n"
+    ],
+    [
+      1797182671089,
+      "[INFO]\t2026-12-13T17:24:31.089Z\tb833cd52-dd24-437e-89f5-f8882a41c7bb\trequest_id=b833cd52-dd24-437e-89f5-f8882a41c7bb method=PUT route=/feedback/{id} status=200 release=v1 version=1\n"
+    ],
+    [
+      1797182671109,
+      "[INFO]\t2026-12-13T17:24:31.109Z\tf7c0ddc9-a762-4888-94a4-a84e119aba0d\trequest_id=f7c0ddc9-a762-4888-94a4-a84e119aba0d method=POST route=/feedback status=400 release=v1 version=1\n"
+    ],
+    [
+      1797182671131,
+      "[INFO]\t2026-12-13T17:24:31.131Z\t7ecec070-91ee-489a-8ed2-a84e25b9e32d\trequest_id=7ecec070-91ee-489a-8ed2-a84e25b9e32d method=GET route=/feedback/{id} status=400 release=v1 version=1\n"
+    ],
+    [
+      1797182671151,
+      "[INFO]\t2026-12-13T17:24:31.151Z\t77bc2a69-c2fc-44a2-ac59-fb1f07db840d\trequest_id=77bc2a69-c2fc-44a2-ac59-fb1f07db840d method=PATCH route=/feedback status=405 release=v1 version=1\n"
+    ]
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "mode": "smoke",
+  "startedAt": "2026-12-13T17:44:44+00:00",
+  "api": "https://mit0deyrtc.execute-api.ap-south-1.amazonaws.com/demo",
+  "tests": {
+    "unauthorized": {
+      "status": 401,
+      "release": "v2",
+      "version": "3",
+      "body": {
+        "error": "A valid demo bearer token is required."
+      }
+    },
+    "health": {
+      "status": 200,
+      "release": "v2",
+      "version": "3",
+      "body": {
+        "status": "ok",
+        "release": "v2"
+      }
+    },
+    "create": {
+      "status": 201,
+      "release": "v2",
+      "version": "3",
+      "body": {
+        "id": "c2663115-f284-424c-8718-8e520cf84b3d",
+        "comment": "UC06 live test",
+        "rating": 5
+      }
+    },
+    "get": {
+      "status": 200,
+      "release": "v2",
+      "version": "3",
+      "body": {
+        "id": "c2663115-f284-424c-8718-8e520cf84b3d",
+        "comment": "UC06 live test",
+        "rating": 5
+      }
+    },
+    "list": {
+      "status": 200,
+      "release": "v2",
+      "version": "3",
+      "body": {
+        "items": [
+          {
+            "id": "4902a273-85e4-4a57-bed8-7365a8870eb8",
+            "rating": 5,
+            "comment": "Synthetic sample for the KIET UC06 demonstration."
+          },
+          {
+            "id": "c2663115-f284-424c-8718-8e520cf84b3d",
+            "comment": "UC06 live test",
+            "rating": 5
+          }
+        ],
+        "nextCursor": null
+      }
+    },
+    "update": {
+      "status": 200,
+      "release": "v2",
+      "version": "3",
+      "body": {
+        "id": "c2663115-f284-424c-8718-8e520cf84b3d",
+        "comment": "UC06 live test updated",
+        "rating": 4
+      }
+    },
+    "invalid_rating": {
+      "status": 400,
+      "release": "v2",
+      "version": "3",
+      "body": {
+        "error": "Send only a comment (1-500 characters) and an integer rating (1-5)."
+      }
+    },
+    "invalid_id": {
+      "status": 400,
+      "release": "v2",
+      "version": "3",
+      "body": {
+        "error": "Use a valid feedback UUID."
+      }
+    },
+    "unsupported": {
+      "status": 405,
+      "release": "v2",
+      "version": "3",
+      "body": {
+        "error": "Method not allowed on this route."
+      }
+    },
+    "delete": {
+      "status": 200,
+      "release": "v2",
+      "version": "3",
+      "body": {
+        "deleted": "c2663115-f284-424c-8718-8e520cf84b3d"
+      }
+    },
+    "get_deleted": {
+      "status": 404,
+      "release": "v2",
+      "version": "3",
+      "body": {
+        "error": "Feedback was not found."
+      }
+    },
+    "update_deleted": {
+      "status": 404,
+      "release": "v2",
+      "version": "3",
+      "body": {
+        "error": "Feedback was not found."
+      }
+    },
+    "delete_again": {
+      "status": 404,
+      "release": "v2",
+      "version": "3",
+      "body": {
+        "error": "Feedback was not found."
+      }
+    }
+  },
+  "endedAt": "2026-12-13T17:44:45+00:00"
+}

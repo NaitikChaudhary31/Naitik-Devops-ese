@@ -1,0 +1,20 @@
+version: 0.2
+env:
+  variables:
+    SAM_CLI_TELEMETRY: '0'
+    AWS_PAGER: ''
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+    commands:
+      - python -m pip install --quiet --disable-pip-version-check 'aws-sam-cli>=1.135,<2'
+  pre_build:
+    commands:
+      - printf 'Git source revision %s\n' "$CODEBUILD_RESOLVED_SOURCE_VERSION"
+      - sam validate --lint --template-file template.yaml
+      - python -m unittest discover -s tests -v
+  build:
+    commands:
+      - sam build --template-file template.yaml
+      - sam deploy --stack-name "$APP_STACK" --s3-bucket "$ARTIFACT_BUCKET" --s3-prefix releases --no-confirm-changeset --no-fail-on-empty-changeset --tags Project=UC06

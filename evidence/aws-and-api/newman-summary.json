@@ -1,0 +1,47 @@
+{
+  "requests": 10,
+  "assertions": 16,
+  "failures": 0,
+  "checks": [
+    [
+      "01 Health and release",
+      200
+    ],
+    [
+      "02 Create feedback",
+      201
+    ],
+    [
+      "03 Get feedback",
+      200
+    ],
+    [
+      "04 List feedback",
+      200
+    ],
+    [
+      "05 Update feedback",
+      200
+    ],
+    [
+      "06 Reject invalid rating",
+      400
+    ],
+    [
+      "07 Reject missing token",
+      401
+    ],
+    [
+      "08 Reject invalid UUID",
+      400
+    ],
+    [
+      "09 Delete feedback",
+      200
+    ],
+    [
+      "10 Verify record was deleted",
+      404
+    ]
+  ]
+}

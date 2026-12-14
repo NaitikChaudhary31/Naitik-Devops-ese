@@ -1,0 +1,173 @@
+{
+  "mode": "rollback",
+  "startedAt": "2026-12-13T17:38:57+00:00",
+  "api": "https://mit0deyrtc.execute-api.ap-south-1.amazonaws.com/demo",
+  "before": {
+    "at": "2026-12-13T17:39:00+00:00",
+    "alias": {
+      "primary": "3",
+      "weights": {}
+    },
+    "responses": {
+      "200/v2/3": 10
+    }
+  },
+  "weighted": {
+    "at": "2026-12-13T17:40:27+00:00",
+    "alias": {
+      "primary": "3",
+      "weights": {
+        "4": 0.1
+      }
+    },
+    "windows": [
+      {
+        "start": "2026-12-13T17:40:27+00:00",
+        "responses": {
+          "200/v2/3": 24,
+          "502/None/None": 1
+        },
+        "end": "2026-12-13T17:40:31+00:00",
+        "closing_alias": {
+          "primary": "3",
+          "weights": {
+            "4": 0.1
+          }
+        }
+      },
+      {
+        "start": "2026-12-13T17:40:36+00:00",
+        "responses": {
+          "502/None/None": 4,
+          "200/v2/3": 21
+        },
+        "end": "2026-12-13T17:40:39+00:00",
+        "closing_alias": {
+          "primary": "3",
+          "weights": {
+            "4": 0.1
+          }
+        }
+      },
+      {
+        "start": "2026-12-13T17:40:44+00:00",
+        "responses": {
+          "200/v2/3": 23,
+          "502/None/None": 2
+        },
+        "end": "2026-12-13T17:40:48+00:00",
+        "closing_alias": {
+          "primary": "3",
+          "weights": {
+            "4": 0.1
+          }
+        }
+      },
+      {
+        "start": "2026-12-13T17:40:53+00:00",
+        "responses": {
+          "200/v2/3": 23,
+          "502/None/None": 2
+        },
+        "end": "2026-12-13T17:40:56+00:00",
+        "closing_alias": {
+          "primary": "3",
+          "weights": {
+            "4": 0.1
+          }
+        }
+      },
+      {
+        "start": "2026-12-13T17:41:01+00:00",
+        "responses": {
+          "200/v2/3": 22,
+          "502/None/None": 3
+        },
+        "end": "2026-12-13T17:41:05+00:00",
+        "closing_alias": {
+          "primary": "3",
+          "weights": {
+            "4": 0.1
+          }
+        }
+      },
+      {
+        "start": "2026-12-13T17:41:10+00:00",
+        "responses": {
+          "200/v2/3": 25
+        },
+        "end": "2026-12-13T17:41:14+00:00",
+        "closing_alias": {
+          "primary": "3",
+          "weights": {
+            "4": 0.1
+          }
+        }
+      },
+      {
+        "start": "2026-12-13T17:41:21+00:00",
+        "responses": {
+          "200/v2/3": 22,
+          "502/None/None": 3
+        },
+        "end": "2026-12-13T17:41:24+00:00",
+        "closing_alias": {
+          "primary": "3",
+          "weights": {
+            "4": 0.1
+          }
+        }
+      },
+      {
+        "start": "2026-12-13T17:41:30+00:00",
+        "responses": {
+          "200/v2/3": 24,
+          "502/None/None": 1
+        },
+        "end": "2026-12-13T17:41:33+00:00",
+        "closing_alias": {
+          "primary": "3",
+          "weights": {
+            "4": 0.1
+          }
+        }
+      },
+      {
+        "start": "2026-12-13T17:41:38+00:00",
+        "responses": {
+          "200/v2/3": 20,
+          "502/None/None": 5
+        },
+        "end": "2026-12-13T17:41:42+00:00",
+        "closing_alias": {
+          "primary": "3",
+          "weights": {
+            "4": 0.1
+          }
+        }
+      },
+      {
+        "start": "2026-12-13T17:41:47+00:00",
+        "responses": {
+          "200/v2/3": 25
+        },
+        "end": "2026-12-13T17:41:50+00:00",
+        "closing_alias": {
+          "primary": "3",
+          "weights": {}
+        }
+      }
+    ]
+  },
+  "after": {
+    "at": "2026-12-13T17:41:51+00:00",
+    "alias": {
+      "primary": "3",
+      "weights": {}
+    },
+    "responses": {
+      "200/v2/3": 40
+    }
+  },
+  "endedAt": "2026-12-13T17:41:57+00:00"
+}

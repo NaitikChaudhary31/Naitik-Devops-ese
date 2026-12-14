@@ -1,0 +1,282 @@
+{
+  "info": {
+    "name": "UC06 Student Feedback REST API",
+    "description": "KIET ESE. Set demoToken in a local Postman environment and run in order. Use synthetic feedback only.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{demoToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://mit0deyrtc.execute-api.ap-south-1.amazonaws.com/demo"
+    },
+    {
+      "key": "demoToken",
+      "value": ""
+    },
+    {
+      "key": "feedbackId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Health and release",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Release and Lambda version are present\", () => {",
+              "  pm.expect(pm.response.json().release).to.equal(pm.response.headers.get(\"X-Release\"));",
+              "  pm.expect(pm.response.headers.get(\"X-Lambda-Version\")).to.match(/^\\d+$/);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Create feedback",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/feedback",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"comment\": \"Postman demo\", \"rating\": 5}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"feedbackId\", pm.response.json().id);",
+              "pm.test(\"Created record has a UUID\", () => pm.expect(pm.response.json().id).to.match(/^[a-f0-9-]{36}$/));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Get feedback",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/feedback/{{feedbackId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Returned stored comment\", () => pm.expect(pm.response.json().comment).to.equal(\"Postman demo\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 List feedback",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/feedback"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"List includes created feedback\", () => {",
+              "  pm.expect(pm.response.json().items.some(row => row.id === pm.collectionVariables.get(\"feedbackId\"))).to.be.true;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Update feedback",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/feedback/{{feedbackId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"comment\": \"Updated via Postman\", \"rating\": 4}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Updated fields match\", () => {",
+              "  pm.expect(pm.response.json()).to.include({comment: \"Updated via Postman\", rating: 4});",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Reject invalid rating",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/feedback",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"comment\": \"Invalid example\", \"rating\": 6}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Reject missing token",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/feedback",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Reject invalid UUID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/feedback/invalid"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Delete feedback",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/feedback/{{feedbackId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Deleted ID matches\", () => pm.expect(pm.response.json().deleted).to.equal(pm.collectionVariables.get(\"feedbackId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Verify record was deleted",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/feedback/{{feedbackId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

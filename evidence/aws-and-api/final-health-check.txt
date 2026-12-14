@@ -1,0 +1,7 @@
+Final AWS CLI console check, observed after the rollback evidence snapshot.
+Region: ap-south-1
+Live alias primary version: 3
+Additional version weights: none
+CloudWatch alarm state:
+uc06-feedback-ese-api-errors      OK    2026-12-13T17:43:27.606000+00:00
+uc06-feedback-ese-lambda-errors   OK    2026-12-13T17:45:31.368000+00:00

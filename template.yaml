@@ -1,0 +1,124 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: UC06 Student Feedback API with Lambda canary releases
+Parameters:
+  DemoToken:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+    AllowedPattern: '[A-Za-z0-9_-]+'
+  LambdaRoleArn:
+    Type: String
+  CodeDeployRoleArn:
+    Type: String
+Globals:
+  Function:
+    Timeout: 8
+    MemorySize: 128
+Resources:
+  FeedbackTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${AWS::StackName}-records'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: id, AttributeType: S}
+      KeySchema:
+        - {AttributeName: id, KeyType: HASH}
+  FeedbackLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}'
+      RetentionInDays: 7
+  Api:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: demo
+      Name: !Ref AWS::StackName
+      EndpointConfiguration: REGIONAL
+      MethodSettings:
+        - ResourcePath: '/*'
+          HttpMethod: '*'
+          ThrottlingRateLimit: 10
+          ThrottlingBurstLimit: 20
+  Feedback:
+    Type: AWS::Serverless::Function
+    DependsOn: FeedbackLogs
+    Properties:
+      FunctionName: !Ref AWS::StackName
+      Role: !Ref LambdaRoleArn
+      Runtime: python3.12
+      Handler: app.handler
+      CodeUri: src/
+      AutoPublishAlias: live
+      AutoPublishAliasAllProperties: true
+      DeploymentPreference:
+        Enabled: true
+        Type: Canary10Percent5Minutes
+        Role: !Ref CodeDeployRoleArn
+        Alarms:
+          - !Ref Errors
+          - !Ref ApiErrors
+      Environment:
+        Variables:
+          TABLE: !Ref FeedbackTable
+          DEMO_TOKEN: !Ref DemoToken
+      Events:
+        Collection:
+          Type: Api
+          Properties: {RestApiId: !Ref Api, Path: /feedback, Method: ANY}
+        Item:
+          Type: Api
+          Properties: {RestApiId: !Ref Api, Path: '/feedback/{id}', Method: ANY}
+        Health:
+          Type: Api
+          Properties: {RestApiId: !Ref Api, Path: /health, Method: GET}
+  Errors:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${AWS::StackName}-lambda-errors'
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref AWS::StackName
+        - Name: Resource
+          Value: !Sub '${AWS::StackName}:live'
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+  ApiErrors:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub '${AWS::StackName}-api-errors'
+      Namespace: AWS/ApiGateway
+      MetricName: 5XXError
+      Dimensions:
+        - Name: ApiName
+          Value: !Ref AWS::StackName
+        - Name: Stage
+          Value: demo
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+Outputs:
+  ApiUrl:
+    Value: !Sub 'https://${Api}.execute-api.${AWS::Region}.${AWS::URLSuffix}/demo'
+  ApiId:
+    Value: !Ref Api
+  TableName:
+    Value: !Ref FeedbackTable
+  FunctionName:
+    Value: !Ref Feedback
+  LogGroup:
+    Value: !Ref FeedbackLogs
+  CodeDeployApplicationName:
+    Value: !Ref ServerlessDeploymentApplication
+  CodeDeployGroupName:
+    Value: !Ref FeedbackDeploymentGroup

@@ -1,0 +1,7 @@
+/codebuild/output/src1498549603/src/template.yaml is a valid SAM Template
+Ran 8 tests in 0.074s
+[Container] 2026/12/13 17:33:04.809416 Phase complete: PRE_BUILD State: SUCCEEDED
+Build Succeeded
+Successfully created/updated stack - uc06-feedback-ese in ap-south-1
+[Container] 2026/12/13 17:38:49.334969 Phase complete: BUILD State: SUCCEEDED
+[Container] 2026/12/13 17:38:49.378332 Phase complete: POST_BUILD State: SUCCEEDED
