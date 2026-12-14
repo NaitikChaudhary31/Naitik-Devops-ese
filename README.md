@@ -73,3 +73,6 @@ Cleanup permanently removes this project's table, Git repository and artifacts. 
 - [Postman collection](UC06_Postman_Collection.json)
 - [AWS deployment inventory](evidence/aws-and-api/aws-inventory.json), [canary measurement](evidence/aws-and-api/v2-canary.json), [rollback evidence](evidence/aws-and-api/rollback.json), and [console screenshots](evidence/screenshots/)
 - [Source ZIP](submission/UC06_Source.zip) and [deployment evidence ZIP](submission/UC06_Deployment_Evidence.zip)
+
+
+<--------------------- AWS END SEM EXAMINATION README FILE ----------------------->
